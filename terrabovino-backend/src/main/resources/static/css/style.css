@@ -1,0 +1,393 @@
+/* ==========================================================================
+   TERRABOVINO — Sistema de Gestión Ganadera
+   Estilos globales unificados para la plataforma frontend
+   ========================================================================== */
+
+:root {
+  --tb-bg: #f4f7f4;
+  --tb-surface: #ffffff;
+  --tb-sidebar-bg: #15291f;
+  --tb-sidebar-hover: #1e3a2d;
+  --tb-sidebar-active: #294d3c;
+  --tb-sidebar-text: #e1eae5;
+  --tb-sidebar-muted: #8ca598;
+  --tb-brand: #1b6b45;
+  --tb-brand-dark: #124d31;
+  --tb-brand-soft: #e8f4ed;
+  --tb-text: #1b2420;
+  --tb-muted: #57685f;
+  --tb-border: #dce4de;
+  --tb-radius: 10px;
+  --tb-shadow-sm: 0 2px 6px rgba(15, 35, 25, 0.04);
+  --tb-shadow: 0 4px 12px rgba(15, 35, 25, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--tb-bg);
+  color: var(--tb-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.muted {
+  color: var(--tb-muted) !important;
+}
+
+.text-brand {
+  color: var(--tb-brand) !important;
+  font-weight: 600;
+}
+
+.bg-brand {
+  background-color: var(--tb-brand) !important;
+  color: #ffffff !important;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--tb-brand);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   Estructura Layout Principal (Escritorio y Móvil)
+   ========================================================================== */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background-color: var(--tb-sidebar-bg);
+  color: var(--tb-sidebar-text);
+  padding: 1.25rem 1rem 2rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  overflow-y: auto;
+  max-height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.app-sidebar .navbar-brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.25rem 0.5rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1rem;
+}
+
+/* Navegación lateral y desplegables */
+.app-sidebar details {
+  margin-bottom: 0.35rem;
+  border-radius: var(--tb-radius);
+}
+
+.app-sidebar summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--tb-radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tb-sidebar-text);
+  transition: background-color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-sidebar summary::-webkit-details-marker {
+  display: none;
+}
+
+.app-sidebar summary:hover {
+  background-color: var(--tb-sidebar-hover);
+}
+
+.app-sidebar details[open] summary {
+  background-color: var(--tb-sidebar-hover);
+  color: #ffffff;
+}
+
+.app-sidebar nav a {
+  display: block;
+  padding: 0.4rem 0.75rem 0.4rem 1.75rem;
+  color: var(--tb-sidebar-muted);
+  text-decoration: none;
+  font-size: 0.86rem;
+  border-radius: 6px;
+  margin-top: 0.15rem;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.app-sidebar nav a:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.app-sidebar nav a[aria-current="page"] {
+  color: #ffffff;
+  background-color: var(--tb-sidebar-active);
+  font-weight: 600;
+}
+
+/* Área de Contenido Principal */
+.app-main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: var(--tb-bg);
+}
+
+.app-topbar {
+  background-color: var(--tb-surface);
+  border-bottom: 1px solid var(--tb-border);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.app-content {
+  padding: 1.75rem 1.5rem 3rem;
+  flex-grow: 1;
+}
+
+.app-footer {
+  background-color: var(--tb-surface);
+  border-top: 1px solid var(--tb-border);
+  padding: 1rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--tb-muted);
+}
+
+/* Encabezado de página */
+.app-page-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   Componentes Visuales (Tarjetas, Tablas, Badges)
+   ========================================================================== */
+
+.app-card {
+  background-color: var(--tb-surface);
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius);
+  box-shadow: var(--tb-shadow-sm);
+  padding: 1.25rem;
+}
+
+.stat-card {
+  background-color: var(--tb-surface);
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius);
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--tb-shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--tb-shadow);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: var(--tb-brand-soft);
+  color: var(--tb-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--tb-text);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--tb-muted);
+  font-weight: 500;
+}
+
+/* Tablas */
+.app-table {
+  width: 100%;
+  margin-bottom: 0;
+  border-color: var(--tb-border);
+}
+
+.app-table th {
+  background-color: #f8faf8;
+  color: var(--tb-muted);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid var(--tb-border);
+}
+
+.app-table td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+
+/* Insignias de Estado (Subtle Badges) */
+.badge-subtle-success {
+  background-color: #e6f7ed;
+  color: #0d6efd;
+  color: #137947;
+  border: 1px solid #c3ebcf;
+}
+
+.badge-subtle-warning {
+  background-color: #fff8e6;
+  color: #996500;
+  border: 1px solid #ffe8b3;
+}
+
+.badge-subtle-danger {
+  background-color: #fde8e8;
+  color: #c53030;
+  border: 1px solid #f8b4b4;
+}
+
+.badge-subtle-info {
+  background-color: #e6f0fa;
+  color: #1a66b8;
+  border: 1px solid #b8d5f5;
+}
+
+.badge-subtle-secondary {
+  background-color: #f0f4f2;
+  color: #4a5851;
+  border: 1px solid #d4dfd9;
+}
+
+/* Formularios */
+.form-label {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--tb-text);
+  margin-bottom: 0.35rem;
+}
+
+.form-control, .form-select {
+  border-color: var(--tb-border);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--tb-brand);
+  box-shadow: 0 0 0 0.25rem rgba(27, 107, 69, 0.15);
+}
+
+/* Modales */
+.modal-header {
+  border-bottom-color: var(--tb-border);
+  background-color: #f8faf8;
+  border-top-left-radius: var(--tb-radius);
+  border-top-right-radius: var(--tb-radius);
+}
+
+.modal-footer {
+  border-top-color: var(--tb-border);
+  background-color: #f8faf8;
+  border-bottom-left-radius: var(--tb-radius);
+  border-bottom-right-radius: var(--tb-radius);
+}
+
+/* Estilos para Vistas Públicas y Auth */
+.site-header {
+  background-color: var(--tb-surface);
+  border-bottom: 1px solid var(--tb-border);
+}
+
+.auth-shell {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.auth-card {
+  background-color: var(--tb-surface);
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius);
+  box-shadow: var(--tb-shadow);
+  padding: 2.25rem;
+}
+
+.auth-intro {
+  background-color: var(--tb-sidebar-bg);
+  color: #ffffff;
+  border-radius: var(--tb-radius);
+  padding: 2.5rem;
+  height: 100%;
+}
+
+/* Responsividad para móviles */
+.app-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    display: none;
+  }
+  .app-mobile-nav {
+    display: block;
+  }
+  .app-content {
+    padding: 1.25rem 1rem 2rem;
+  }
+}

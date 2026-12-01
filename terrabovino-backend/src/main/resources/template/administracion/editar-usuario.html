@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar usuario | TERRABOVINO</title>
+  <!-- Framework UI Bootstrap 5.3.3 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Estilos propios unificados -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <!-- Sidebar de Navegación Lateral en Escritorio -->
+  <aside class="app-sidebar d-none d-lg-block">
+    <a class="navbar-brand text-white d-flex align-items-center mb-3" href="../PagPrincipal.html">
+      <span class="brand-mark me-2">T</span>TERRABOVINO
+    </a>
+<nav aria-label="Navegación principal de módulos">
+  <details>
+    <summary>▦ Paneles</summary>
+    <nav>
+      <a href="../paneles/dashboard-ganadero.html">Dashboard del ganadero</a>
+      <a href="../paneles/dashboard-veterinario.html">Dashboard del veterinario</a>
+      <a href="../paneles/dashboard-trabajador.html">Dashboard del trabajador</a>
+      <a href="../paneles/dashboard-administrador.html">Dashboard del administrador</a>
+    </nav>
+  </details>
+  <details>
+    <summary>🐂 Mi Ganado</summary>
+    <nav>
+      <a href="../mi-ganado/listado-bovinos.html">Listado de bovinos</a>
+      <a href="../mi-ganado/registrar-bovino.html">Registrar bovino</a>
+      <a href="../mi-ganado/ficha-individual.html">Ficha individual</a>
+      <a href="../mi-ganado/editar-bovino.html">Editar bovino</a>
+      <a href="../mi-ganado/registro-pesajes.html">Registro de pesajes</a>
+      <a href="../mi-ganado/historial-pesajes.html">Historial de pesajes</a>
+      <a href="../mi-ganado/gestion-lotes.html">Gestión de lotes</a>
+      <a href="../mi-ganado/movimientos-ganado.html">Movimientos de ganado</a>
+      <a href="../mi-ganado/historial-movimientos.html">Historial de movimientos</a>
+      <a href="../mi-ganado/registro-destete.html">Registro de destete</a>
+      <a href="../mi-ganado/registro-mortalidad.html">Registro de mortalidad</a>
+      <a href="../mi-ganado/seguimiento-crecimiento.html">Seguimiento de crecimiento</a>
+    </nav>
+  </details>
+  <details>
+    <summary>📋 Actividades</summary>
+    <nav>
+      <a href="../actividades/listado-actividades.html">Listado de actividades</a>
+      <a href="../actividades/registrar-actividad.html">Registrar actividad</a>
+      <a href="../actividades/actividades-pendientes.html">Actividades pendientes</a>
+      <a href="../actividades/actividades-completadas.html">Actividades completadas</a>
+      <a href="../actividades/asignar-actividades.html">Asignar actividades</a>
+      <a href="../actividades/historial-actividades.html">Historial de actividades</a>
+    </nav>
+  </details>
+  <details open>
+    <summary>⚙ Administración</summary>
+    <nav>
+      <a href="../administracion/gestion-usuarios.html">Gestión de usuarios</a>
+      <a href="../administracion/registrar-usuario.html">Registrar usuario</a>
+      <a href="../administracion/editar-usuario.html" aria-current="page" class="active">Editar usuario</a>
+      <a href="../administracion/gestion-roles.html">Gestión de roles</a>
+      <a href="../administracion/gestion-permisos.html">Gestión de permisos</a>
+      <a href="../administracion/asignacion-permisos.html">Asignación de permisos</a>
+      <a href="../administracion/gestion-fincas.html">Gestión de fincas</a>
+      <a href="../administracion/registro-auditoria.html">Registro de auditoría</a>
+      <a href="../administracion/configuracion-sistema.html">Configuración del sistema</a>
+    </nav>
+  </details>
+  <details>
+    <summary>🌾 Alimentación e Insumos</summary>
+    <nav>
+      <a href="../alimentacion-insumos/gestion-alimentacion.html">Gestión de alimentación</a>
+      <a href="../alimentacion-insumos/registro-alimentacion.html">Registro de alimentación</a>
+      <a href="../alimentacion-insumos/alimentacion-lote.html">Alimentación por lote</a>
+      <a href="../alimentacion-insumos/consumo-agua.html">Consumo de agua</a>
+      <a href="../alimentacion-insumos/inventario.html">Inventario general</a>
+      <a href="../alimentacion-insumos/listado-insumos.html">Listado de insumos</a>
+      <a href="../alimentacion-insumos/registrar-insumo.html">Registrar insumo</a>
+      <a href="../alimentacion-insumos/alimentos.html">Alimentos</a>
+      <a href="../alimentacion-insumos/medicamentos.html">Medicamentos</a>
+      <a href="../alimentacion-insumos/vitaminas.html">Vitaminas</a>
+      <a href="../alimentacion-insumos/control-vencimientos.html">Control de vencimientos</a>
+      <a href="../alimentacion-insumos/alertas-inventario.html">Alertas de inventario</a>
+    </nav>
+  </details>
+  <details>
+    <summary>📖 Aprender</summary>
+    <nav>
+      <a href="../aprender/introduccion-ganaderia.html">Introducción a la ganadería</a>
+      <a href="../aprender/razas-bovinas.html">Razas bovinas</a>
+      <a href="../aprender/enrazamiento.html">Enrazamiento</a>
+      <a href="../aprender/alimentacion-bovina.html">Alimentación bovina</a>
+      <a href="../aprender/insumos-ganaderos.html">Insumos ganaderos</a>
+      <a href="../aprender/vitaminas.html">Vitaminas</a>
+      <a href="../aprender/enfermedades.html">Enfermedades</a>
+      <a href="../aprender/manejo-ganadero.html">Manejo ganadero</a>
+    </nav>
+  </details>
+  <details>
+    <summary>📅 Calendario</summary>
+    <nav>
+      <a href="../calendario/calendario-general.html">Calendario general</a>
+      <a href="../calendario/programar-actividades.html">Programar actividades</a>
+      <a href="../calendario/programar-controles-veterinarios.html">Programar controles vet.</a>
+      <a href="../calendario/programar-vacunaciones.html">Programar vacunaciones</a>
+      <a href="../calendario/programar-inseminaciones.html">Programar inseminaciones</a>
+      <a href="../calendario/programar-partos.html">Programar partos</a>
+      <a href="../calendario/recordatorios-actividades.html">Recordatorios</a>
+    </nav>
+  </details>
+  <details>
+    <summary>💰 Comercial</summary>
+    <nav>
+      <a href="../comercial/gestion-clientes.html">Gestión de clientes</a>
+      <a href="../comercial/gestion-proveedores.html">Gestión de proveedores</a>
+      <a href="../comercial/compras-ganado.html">Compras de ganado</a>
+      <a href="../comercial/ventas-ganado.html">Ventas de ganado</a>
+      <a href="../comercial/ventas-productos.html">Ventas de productos</a>
+      <a href="../comercial/compras-insumos.html">Compras de insumos</a>
+      <a href="../comercial/registro-ingresos.html">Registro de ingresos</a>
+      <a href="../comercial/registro-gastos.html">Registro de gastos</a>
+      <a href="../comercial/costos-veterinarios.html">Costos veterinarios</a>
+      <a href="../comercial/historial-transacciones.html">Historial transacciones</a>
+    </nav>
+  </details>
+  <details>
+    <summary>☷ Complementarios</summary>
+    <nav>
+      <a href="../complementarios/centro-notificaciones.html">Centro de notificaciones</a>
+      <a href="../complementarios/gestion-documentos.html">Gestión de documentos</a>
+      <a href="../complementarios/maquinaria-equipos.html">Maquinaria y equipos</a>
+      <a href="../complementarios/mantenimiento-equipos.html">Mantenimiento de equipos</a>
+      <a href="../complementarios/condiciones-climaticas.html">Condiciones climáticas</a>
+      <a href="../complementarios/copias-seguridad.html">Copias de seguridad</a>
+      <a href="../complementarios/sesiones-activas.html">Sesiones activas</a>
+      <a href="../complementarios/perfil-usuario.html">Perfil de usuario</a>
+      <a href="../complementarios/editar-perfil.html">Editar perfil</a>
+      <a href="../complementarios/cambiar-contrasena.html">Cambiar contraseña</a>
+    </nav>
+  </details>
+  <details>
+    <summary>🏞 Potreros</summary>
+    <nav>
+      <a href="../potreros/listado-potreros.html">Listado de potreros</a>
+      <a href="../potreros/registrar-potrero.html">Registrar potrero</a>
+      <a href="../potreros/detalles-potrero.html">Detalles de potrero</a>
+      <a href="../potreros/editar-potrero.html">Editar potrero</a>
+      <a href="../potreros/rotacion-potreros.html">Rotación de potreros</a>
+      <a href="../potreros/historial-rotaciones.html">Historial de rotaciones</a>
+      <a href="../potreros/ocupacion-potreros.html">Ocupación de potreros</a>
+    </nav>
+  </details>
+  <details>
+    <summary>🥛 Producción</summary>
+    <nav>
+      <a href="../produccion/registro-diario-leche.html">Registro diario de leche</a>
+      <a href="../produccion/produccion-leche.html">Producción de leche</a>
+      <a href="../produccion/produccion-carne.html">Producción de carne</a>
+      <a href="../produccion/registro-otros-productos.html">Registro otros productos</a>
+      <a href="../produccion/historial-produccion.html">Historial de producción</a>
+      <a href="../produccion/estadisticas-produccion.html">Estadísticas producción</a>
+    </nav>
+  </details>
+  <details>
+    <summary>📊 Reportes</summary>
+    <nav>
+      <a href="../reportes/reporte-general-ganado.html">Reporte general ganado</a>
+      <a href="../reportes/reporte-crecimiento.html">Reporte de crecimiento</a>
+      <a href="../reportes/reporte-produccion.html">Reporte de producción</a>
+      <a href="../reportes/reporte-sanitario.html">Reporte sanitario</a>
+      <a href="../reportes/reporte-reproductivo.html">Reporte reproductivo</a>
+      <a href="../reportes/reporte-potreros.html">Reporte de potreros</a>
+      <a href="../reportes/reporte-comercial.html">Reporte comercial</a>
+      <a href="../reportes/estadisticas-generales.html">Estadísticas generales</a>
+    </nav>
+  </details>
+  <details>
+    <summary>🧬 Reproducción</summary>
+    <nav>
+      <a href="../reproduccion/control-reproductivo.html">Control reproductivo</a>
+      <a href="../reproduccion/calendario-reproductivo.html">Calendario reproductivo</a>
+      <a href="../reproduccion/inseminaciones.html">Inseminaciones</a>
+      <a href="../reproduccion/registro-montas.html">Registro de montas</a>
+      <a href="../reproduccion/gestaciones.html">Gestaciones</a>
+      <a href="../reproduccion/registro-partos.html">Registro de partos</a>
+      <a href="../reproduccion/registro-nacimientos.html">Registro de nacimientos</a>
+      <a href="../reproduccion/control-fertilidad.html">Control de fertilidad</a>
+      <a href="../reproduccion/historial-reproductivo.html">Historial reproductivo</a>
+    </nav>
+  </details>
+  <details>
+    <summary>💉 Sanidad</summary>
+    <nav>
+      <a href="../sanidad/control-sanitario.html">Control sanitario</a>
+      <a href="../sanidad/vacunacion.html">Vacunación</a>
+      <a href="../sanidad/desparasitaciones.html">Desparasitaciones</a>
+      <a href="../sanidad/aplicacion-vitaminas.html">Aplicación de vitaminas</a>
+      <a href="../sanidad/tratamientos-medicos.html">Tratamientos médicos</a>
+      <a href="../sanidad/registro-enfermedades.html">Registro enfermedades</a>
+      <a href="../sanidad/controles-veterinarios.html">Controles veterinarios</a>
+      <a href="../sanidad/cuarentena.html">Cuarentena</a>
+      <a href="../sanidad/analisis-laboratorio.html">Análisis de laboratorio</a>
+      <a href="../sanidad/certificados-sanitarios.html">Certificados sanitarios</a>
+      <a href="../sanidad/historial-sanitario.html">Historial sanitario</a>
+      <a href="../sanidad/estadisticas-sanitarias.html">Estadísticas sanitarias</a>
+    </nav>
+  </details>
+  <details>
+    <summary>🛠 Servicios</summary>
+    <nav>
+      <a href="../servicios/catalogo-servicios.html">Catálogo de servicios</a>
+      <a href="../servicios/solicitar-servicio.html">Solicitar servicio</a>
+      <a href="../servicios/mis-servicios.html">Mis servicios</a>
+      <a href="../servicios/prestamo-reproductores.html">Préstamo reproductores</a>
+      <a href="../servicios/historial-servicios.html">Historial de servicios</a>
+    </nav>
+  </details>
+</nav>
+  </aside>
+
+  <!-- Área Principal de Aplicación -->
+  <div class="app-main">
+    <!-- Topbar Header Superior -->
+    <header class="app-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <div>
+          <span class="small muted">TERRABOVINO / ADMINISTRACION</span>
+          <div class="fw-semibold">Finca La Esperanza <span class="small muted fw-normal">· Editar Usuario</span></div>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge badge-subtle-success d-none d-md-inline-block"><i class="bi bi-check-circle me-1"></i>Sistema Activo</span>
+        <a class="btn btn-outline-danger btn-sm" href="../login.html"><i class="bi bi-box-arrow-right me-1"></i>Salir</a>
+      </div>
+    </header>
+
+    <!-- Menú Lateral Móvil (Offcanvas Bootstrap) -->
+    <div class="offcanvas offcanvas-start bg-dark text-white" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+      <div class="offcanvas-header border-bottom border-secondary">
+        <h5 class="offcanvas-title fw-bold" id="mobileSidebarLabel"><span class="brand-mark me-2">T</span>TERRABOVINO</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+      </div>
+      <div class="offcanvas-body p-3">
+<nav aria-label="Navegación principal de módulos">
+  <details>
+    <summary>▦ Paneles</summary>
+    <nav>
+      <a href="../paneles/dashboard-ganadero.html">Dashboard del ganadero</a>
+      <a href="../paneles/dashboard-veterinario.html">Dashboard del veterinario</a>
+      <a href="../paneles/dashboard-trabajador.html">Dashboard del trabajador</a>
+      <a href="../paneles/dashboard-administrador.html">Dashboard del administrador</a>
+    </nav>
+  </details>
+  <details>
+    <summary>🐂 Mi Ganado</summary>
+    <nav>
+      <a href="../mi-ganado/listado-bovinos.html">Listado de bovinos</a>
+      <a href="../mi-ganado/registrar-bovino.html">Registrar bovino</a>
+      <a href="../mi-ganado/ficha-individual.html">Ficha individual</a>
+      <a href="../mi-ganado/editar-bovino.html">Editar bovino</a>
+      <a href="../mi-ganado/registro-pesajes.html">Registro de pesajes</a>
+      <a href="../mi-ganado/historial-pesajes.html">Historial de pesajes</a>
+      <a href="../mi-ganado/gestion-lotes.html">Gestión de lotes</a>
+      <a href="../mi-ganado/movimientos-ganado.html">Movimientos de ganado</a>
+      <a href="../mi-ganado/historial-movimientos.html">Historial de movimientos</a>
+      <a href="../mi-ganado/registro-destete.html">Registro de destete</a>
+      <a href="../mi-ganado/registro-mortalidad.html">Registro de mortalidad</a>
+      <a href="../mi-ganado/seguimiento-crecimiento.html">Seguimiento de crecimiento</a>
+    </nav>
+  </details>
+  <details>
+    <summary>📋 Actividades</summary>
+    <nav>
+      <a href="../actividades/listado-actividades.html">Listado de actividades</a>
+      <a href="../actividades/registrar-actividad.html">Registrar actividad</a>
+      <a href="../actividades/actividades-pendientes.html">Actividades pendientes</a>
+      <a href="../actividades/actividades-completadas.html">Actividades completadas</a>
+      <a href="../actividades/asignar-actividades.html">Asignar actividades</a>
+      <a href="../actividades/historial-actividades.html">Historial de actividades</a>
+    </nav>
+  </details>
+  <details open>
+    <summary>⚙ Administración</summary>
+    <nav>
+      <a href="../administracion/gestion-usuarios.html">Gestión de usuarios</a>
+      <a href="../administracion/registrar-usuario.html">Registrar usuario</a>
+      <a href="../administracion/editar-usuario.html" aria-current="page" class="active">Editar usuario</a>
+      <a href="../administracion/gestion-roles.html">Gestión de roles</a>
+      <a href="../administracion/gestion-permisos.html">Gestión de permisos</a>
+      <a href="../administracion/asignacion-permisos.html">Asignación de permisos</a>
+      <a href="../administracion/gestion-fincas.html">Gestión de fincas</a>
+      <a href="../administracion/registro-auditoria.html">Registro de auditoría</a>
+      <a href="../administracion/configuracion-sistema.html">Configuración del sistema</a>
+    </nav>
+  </details>
+  <details>
+    <summary>🌾 Alimentación e Insumos</summary>
+    <nav>
+      <a href="../alimentacion-insumos/gestion-alimentacion.html">Gestión de alimentación</a>
+      <a href="../alimentacion-insumos/registro-alimentacion.html">Registro de alimentación</a>
+      <a href="../alimentacion-insumos/alimentacion-lote.html">Alimentación por lote</a>
+      <a href="../alimentacion-insumos/consumo-agua.html">Consumo de agua</a>
+      <a href="../alimentacion-insumos/inventario.html">Inventario general</a>
+      <a href="../alimentacion-insumos/listado-insumos.html">Listado de insumos</a>
+      <a href="../alimentacion-insumos/registrar-insumo.html">Registrar insumo</a>
+      <a href="../alimentacion-insumos/alimentos.html">Alimentos</a>
+      <a href="../alimentacion-insumos/medicamentos.html">Medicamentos</a>
+      <a href="../alimentacion-insumos/vitaminas.html">Vitaminas</a>
+      <a href="../alimentacion-insumos/control-vencimientos.html">Control de vencimientos</a>
+      <a href="../alimentacion-insumos/alertas-inventario.html">Alertas de inventario</a>
+    </nav>
+  </details>
+  <details>
+    <summary>📖 Aprender</summary>
+    <nav>
+      <a href="../aprender/introduccion-ganaderia.html">Introducción a la ganadería</a>
+      <a href="../aprender/razas-bovinas.html">Razas bovinas</a>
+      <a href="../aprender/enrazamiento.html">Enrazamiento</a>
+      <a href="../aprender/alimentacion-bovina.html">Alimentación bovina</a>
+      <a href="../aprender/insumos-ganaderos.html">Insumos ganaderos</a>
+      <a href="../aprender/vitaminas.html">Vitaminas</a>
+      <a href="../aprender/enfermedades.html">Enfermedades</a>
+      <a href="../aprender/manejo-ganadero.html">Manejo ganadero</a>
+    </nav>
+  </details>
+  <details>
+    <summary>📅 Calendario</summary>
+    <nav>
+      <a href="../calendario/calendario-general.html">Calendario general</a>
+      <a href="../calendario/programar-actividades.html">Programar actividades</a>
+      <a href="../calendario/programar-controles-veterinarios.html">Programar controles vet.</a>
+      <a href="../calendario/programar-vacunaciones.html">Programar vacunaciones</a>
+      <a href="../calendario/programar-inseminaciones.html">Programar inseminaciones</a>
+      <a href="../calendario/programar-partos.html">Programar partos</a>
+      <a href="../calendario/recordatorios-actividades.html">Recordatorios</a>
+    </nav>
+  </details>
+  <details>
+    <summary>💰 Comercial</summary>
+    <nav>
+      <a href="../comercial/gestion-clientes.html">Gestión de clientes</a>
+      <a href="../comercial/gestion-proveedores.html">Gestión de proveedores</a>
+      <a href="../comercial/compras-ganado.html">Compras de ganado</a>
+      <a href="../comercial/ventas-ganado.html">Ventas de ganado</a>
+      <a href="../comercial/ventas-productos.html">Ventas de productos</a>
+      <a href="../comercial/compras-insumos.html">Compras de insumos</a>
+      <a href="../comercial/registro-ingresos.html">Registro de ingresos</a>
+      <a href="../comercial/registro-gastos.html">Registro de gastos</a>
+      <a href="../comercial/costos-veterinarios.html">Costos veterinarios</a>
+      <a href="../comercial/historial-transacciones.html">Historial transacciones</a>
+    </nav>
+  </details>
+  <details>
+    <summary>☷ Complementarios</summary>
+    <nav>
+      <a href="../complementarios/centro-notificaciones.html">Centro de notificaciones</a>
+      <a href="../complementarios/gestion-documentos.html">Gestión de documentos</a>
+      <a href="../complementarios/maquinaria-equipos.html">Maquinaria y equipos</a>
+      <a href="../complementarios/mantenimiento-equipos.html">Mantenimiento de equipos</a>
+      <a href="../complementarios/condiciones-climaticas.html">Condiciones climáticas</a>
+      <a href="../complementarios/copias-seguridad.html">Copias de seguridad</a>
+      <a href="../complementarios/sesiones-activas.html">Sesiones activas</a>
+      <a href="../complementarios/perfil-usuario.html">Perfil de usuario</a>
+      <a href="../complementarios/editar-perfil.html">Editar perfil</a>
+      <a href="../complementarios/cambiar-contrasena.html">Cambiar contraseña</a>
+    </nav>
+  </details>
+  <details>
+    <summary>🏞 Potreros</summary>
+    <nav>
+      <a href="../potreros/listado-potreros.html">Listado de potreros</a>
+      <a href="../potreros/registrar-potrero.html">Registrar potrero</a>
+      <a href="../potreros/detalles-potrero.html">Detalles de potrero</a>
+      <a href="../potreros/editar-potrero.html">Editar potrero</a>
+      <a href="../potreros/rotacion-potreros.html">Rotación de potreros</a>
+      <a href="../potreros/historial-rotaciones.html">Historial de rotaciones</a>
+      <a href="../potreros/ocupacion-potreros.html">Ocupación de potreros</a>
+    </nav>
+  </details>
+  <details>
+    <summary>🥛 Producción</summary>
+    <nav>
+      <a href="../produccion/registro-diario-leche.html">Registro diario de leche</a>
+      <a href="../produccion/produccion-leche.html">Producción de leche</a>
+      <a href="../produccion/produccion-carne.html">Producción de carne</a>
+      <a href="../produccion/registro-otros-productos.html">Registro otros productos</a>
+      <a href="../produccion/historial-produccion.html">Historial de producción</a>
+      <a href="../produccion/estadisticas-produccion.html">Estadísticas producción</a>
+    </nav>
+  </details>
+  <details>
+    <summary>📊 Reportes</summary>
+    <nav>
+      <a href="../reportes/reporte-general-ganado.html">Reporte general ganado</a>
+      <a href="../reportes/reporte-crecimiento.html">Reporte de crecimiento</a>
+      <a href="../reportes/reporte-produccion.html">Reporte de producción</a>
+      <a href="../reportes/reporte-sanitario.html">Reporte sanitario</a>
+      <a href="../reportes/reporte-reproductivo.html">Reporte reproductivo</a>
+      <a href="../reportes/reporte-potreros.html">Reporte de potreros</a>
+      <a href="../reportes/reporte-comercial.html">Reporte comercial</a>
+      <a href="../reportes/estadisticas-generales.html">Estadísticas generales</a>
+    </nav>
+  </details>
+  <details>
+    <summary>🧬 Reproducción</summary>
+    <nav>
+      <a href="../reproduccion/control-reproductivo.html">Control reproductivo</a>
+      <a href="../reproduccion/calendario-reproductivo.html">Calendario reproductivo</a>
+      <a href="../reproduccion/inseminaciones.html">Inseminaciones</a>
+      <a href="../reproduccion/registro-montas.html">Registro de montas</a>
+      <a href="../reproduccion/gestaciones.html">Gestaciones</a>
+      <a href="../reproduccion/registro-partos.html">Registro de partos</a>
+      <a href="../reproduccion/registro-nacimientos.html">Registro de nacimientos</a>
+      <a href="../reproduccion/control-fertilidad.html">Control de fertilidad</a>
+      <a href="../reproduccion/historial-reproductivo.html">Historial reproductivo</a>
+    </nav>
+  </details>
+  <details>
+    <summary>💉 Sanidad</summary>
+    <nav>
+      <a href="../sanidad/control-sanitario.html">Control sanitario</a>
+      <a href="../sanidad/vacunacion.html">Vacunación</a>
+      <a href="../sanidad/desparasitaciones.html">Desparasitaciones</a>
+      <a href="../sanidad/aplicacion-vitaminas.html">Aplicación de vitaminas</a>
+      <a href="../sanidad/tratamientos-medicos.html">Tratamientos médicos</a>
+      <a href="../sanidad/registro-enfermedades.html">Registro enfermedades</a>
+      <a href="../sanidad/controles-veterinarios.html">Controles veterinarios</a>
+      <a href="../sanidad/cuarentena.html">Cuarentena</a>
+      <a href="../sanidad/analisis-laboratorio.html">Análisis de laboratorio</a>
+      <a href="../sanidad/certificados-sanitarios.html">Certificados sanitarios</a>
+      <a href="../sanidad/historial-sanitario.html">Historial sanitario</a>
+      <a href="../sanidad/estadisticas-sanitarias.html">Estadísticas sanitarias</a>
+    </nav>
+  </details>
+  <details>
+    <summary>🛠 Servicios</summary>
+    <nav>
+      <a href="../servicios/catalogo-servicios.html">Catálogo de servicios</a>
+      <a href="../servicios/solicitar-servicio.html">Solicitar servicio</a>
+      <a href="../servicios/mis-servicios.html">Mis servicios</a>
+      <a href="../servicios/prestamo-reproductores.html">Préstamo reproductores</a>
+      <a href="../servicios/historial-servicios.html">Historial de servicios</a>
+    </nav>
+  </details>
+</nav>
+      </div>
+    </div>
+
+    <!-- Contenido Principal de la Vista -->
+    <main class="app-content">
+<div class="app-page-heading">
+  <div>
+    <p class="text-brand fw-semibold mb-1">ADMINISTRACIÓN</p>
+    <h1 class="h2 fw-bold mb-1">Editar usuario · Juan Pérez</h1>
+    <p class="muted mb-0">Modificación de datos de contacto, rol operativo, finca vinculada, estado de acceso y credenciales de la cuenta.</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-outline-secondary" href="../administracion/gestion-usuarios.html">Volver a gestión de usuarios</a>
+    <a class="btn btn-outline-success" href="../administracion/asignacion-permisos.html">Permisos específicos</a>
+  </div>
+</div>
+
+<section class="app-card mb-4">
+  <h2 class="h5 fw-bold mb-3">Información general y permisos de acceso</h2>
+  <form action="#" method="post">
+    <div class="row g-3">
+      <div class="col-md-2">
+        <label class="form-label" for="eus-id">ID cuenta</label>
+        <input id="eus-id" class="form-control" type="text" value="USR-003" readonly>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label" for="eus-nombre">Nombres y apellidos</label>
+        <input id="eus-nombre" class="form-control" type="text" value="Juan Pérez">
+      </div>
+      <div class="col-md-5">
+        <label class="form-label" for="eus-correo">Correo electrónico</label>
+        <input id="eus-correo" class="form-control" type="email" value="juan.perez@terrabovino.co">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="eus-documento">Documento de identidad</label>
+        <input id="eus-documento" class="form-control" type="text" value="1.057.589.314">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="eus-telefono">Teléfono / Celular</label>
+        <input id="eus-telefono" class="form-control" type="tel" value="310 642 1890">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="eus-rol">Rol operativo</label>
+        <select id="eus-rol" class="form-select">
+          <option selected>Trabajador de campo</option>
+          <option>Médico veterinario</option>
+          <option>Ganadero / Propietario</option>
+          <option>Administrador del sistema</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="eus-estado">Estado de cuenta</label>
+        <select id="eus-estado" class="form-select">
+          <option selected>Activo</option>
+          <option>Suspendido temporalmente</option>
+          <option>Inactivo</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="eus-finca">Finca asignada</label>
+        <select id="eus-finca" class="form-select">
+          <option selected>Finca La Esperanza · Tasco, Boyacá</option>
+          <option>Finca El Roble · Sogamoso, Boyacá</option>
+          <option>Todas las fincas registradas</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="eus-clave">Nueva contraseña (dejar vacío para conservar)</label>
+        <input id="eus-clave" class="form-control" type="password" placeholder="••••••••">
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="eus-notas">Observaciones del perfil</label>
+        <textarea id="eus-notas" class="form-control" rows="2">Encargado de ordeño diario, registro de litros por vaca, rotación de potreros y mantenimiento de cercas.</textarea>
+      </div>
+    </div>
+    <div class="d-flex gap-2 mt-4 flex-wrap">
+      <button class="btn btn-success" type="button">Guardar cambios </button>
+      <a class="btn btn-outline-secondary" href="../administracion/gestion-usuarios.html">Cancelar</a>
+    </div>
+    <p class="app-field-note mt-3 mb-0">Formulario de demostración: aún no guarda cambios ni actualiza credenciales en base de datos.</p>
+  </form>
+</section>
+
+<section class="app-card">
+  <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-3">
+    <h2 class="h5 mb-0">Actividad reciente de la cuenta</h2>
+    <span class="app-pill">Auditoría ilustrativa</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover app-table mb-0">
+      <thead>
+        <tr>
+          <th scope="col">Fecha y hora</th>
+          <th scope="col">Evento registrado</th>
+          <th scope="col">Módulo</th>
+          <th scope="col">Origen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>20/11/2026 · 16:45</td>
+          <td>Registro de ordeño vespertino (118 L)</td>
+          <td>Producción</td>
+          <td>Dispositivo móvil · Finca</td>
+        </tr>
+        <tr>
+          <td>20/11/2026 · 06:20</td>
+          <td>Inicio de sesión exitoso</td>
+          <td>Autenticación</td>
+          <td>Dispositivo móvil · Finca</td>
+        </tr>
+        <tr>
+          <td>19/11/2026 · 15:30</td>
+          <td>Cierre de actividad: Revisión cerca Potrero P-04</td>
+          <td>Actividades</td>
+          <td>Dispositivo móvil · Finca</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+    </main>
+
+    <!-- Footer Unificado -->
+    <footer class="app-footer">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span>&copy; 2026 TERRABOVINO · Sistema de Gestión Ganadera</span>
+        <span class="muted">Versión Frontend 1.0.0 (API Ready)</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+
+<!-- Modales de Operación CRUD (API Ready) -->
+
+<!-- Modal Registrar Nuevo Registro -->
+<div class="modal fade" id="modalRegistrar" tabindex="-1" aria-labelledby="modalRegistrarLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title fw-bold" id="modalRegistrarLabel"><i class="bi bi-plus-circle me-2"></i>Registrar en Editar Usuario</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <form id="formRegistrarModal" data-api-endpoint="/api/v1/editar-usuario">
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="reg_codigo_identificador" class="form-label">Código / Identificador <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="reg_codigo_identificador" name="codigo_identificador" required placeholder="Ej. REG-2026-001">
+            </div>
+            <div class="col-md-6">
+              <label for="reg_fecha_registro" class="form-label">Fecha de registro <span class="text-danger">*</span></label>
+              <input type="date" class="form-control" id="reg_fecha_registro" name="fecha_registro" required>
+            </div>
+            <div class="col-md-6">
+              <label for="reg_categoria" class="form-label">Categoría / Tipo <span class="text-danger">*</span></label>
+              <select class="form-select" id="reg_categoria" name="categoria" required>
+                <option value="">-- Seleccionar --</option>
+                <option value="GENERAL">General</option>
+                <option value="PRIORITARIO">Prioritario</option>
+                <option value="ESPECIAL">Especial</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="reg_responsable" class="form-label">Responsable a cargo <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="reg_responsable" name="responsable" required placeholder="Nombre del responsable">
+            </div>
+            <div class="col-12">
+              <label for="reg_observaciones" class="form-label">Observaciones y detalles</label>
+              <textarea class="form-control" id="reg_observaciones" name="observaciones" rows="3" placeholder="Información complementaria del registro..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-success"><i class="bi bi-save me-1"></i>Guardar en API</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editar Registro -->
+<div class="modal fade" id="modalEditar" tabindex="-1" aria-labelledby="modalEditarLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold" id="modalEditarLabel"><i class="bi bi-pencil-square me-2"></i>Editar Registro</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <form id="formEditarModal" data-api-endpoint="/api/v1/editar-usuario">
+        <input type="hidden" id="edit_registro_id" name="id">
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="edit_codigo_identificador" class="form-label">Código / Identificador <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="edit_codigo_identificador" name="codigo_identificador" required>
+            </div>
+            <div class="col-md-6">
+              <label for="edit_estado" class="form-label">Estado de la operación <span class="text-danger">*</span></label>
+              <select class="form-select" id="edit_estado" name="estado" required>
+                <option value="ACTIVO">Activo / En proceso</option>
+                <option value="COMPLETADO">Completado</option>
+                <option value="SUSPENDIDO">Suspendido</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="edit_observaciones" class="form-label">Notas de modificación</label>
+              <textarea class="form-control" id="edit_observaciones" name="observaciones" rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1"></i>Actualizar en API</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Ver Detalle -->
+<div class="modal fade" id="modalVerDetalle" tabindex="-1" aria-labelledby="modalVerDetalleLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title fw-bold" id="modalVerDetalleLabel"><i class="bi bi-info-circle me-2"></i>Detalle de Información</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="p-3 bg-light rounded mb-3">
+          <span class="text-brand fw-semibold small">TERRABOVINO API DATA</span>
+          <h6 class="fw-bold mb-1" id="detail_title">Registro seleccionado</h6>
+          <p class="small text-muted mb-0" id="detail_subtitle">ID interno: #TB-884920</p>
+        </div>
+        <dl class="row mb-0 small">
+          <dt class="col-sm-4 text-muted">Fecha:</dt>
+          <dd class="col-sm-8" id="detail_fecha">18/11/2026</dd>
+          <dt class="col-sm-4 text-muted">Estado:</dt>
+          <dd class="col-sm-8" id="detail_estado"><span class="badge bg-success">Verificado</span></dd>
+          <dt class="col-sm-4 text-muted">Responsable:</dt>
+          <dd class="col-sm-8" id="detail_responsable">Personal técnico asignado</dd>
+          <dt class="col-sm-4 text-muted">Observación:</dt>
+          <dd class="col-sm-8" id="detail_notas">Registro sincronizado correctamente para consulta.</dd>
+        </dl>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Confirmar Eliminación -->
+<div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="modalEliminarLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title fw-bold" id="modalEliminarLabel"><i class="bi bi-exclamation-triangle me-2"></i>Confirmar eliminación</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <i class="bi bi-trash text-danger display-4 mb-3 d-block"></i>
+        <h6 class="fw-bold">¿Está seguro de eliminar este registro?</h6>
+        <p class="small text-muted mb-0">Esta acción enviará una solicitud `DELETE` a la API REST de TERRABOVINO.</p>
+        <input type="hidden" id="delete_registro_id">
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmarEliminarAPI"><i class="bi bi-trash me-1"></i>Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Scripts de la Aplicación -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
